@@ -1,0 +1,65 @@
+[
+  {
+    "faiss_id": 0,
+    "snippet_id": "auth.py",
+    "content": "def authenticate(username, password):\n    user = db.query(User).filter(User.username == username).first()\n    if user and user.check_password(password):\n        return create_token(user.id)\n    return None",
+    "metadata": {
+      "language": "python",
+      "path": "src/auth.py"
+    }
+  },
+  {
+    "faiss_id": 1,
+    "snippet_id": "cache.py",
+    "content": "class LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n    def get(self, key):\n        if key in self.cache:\n            self.order.remove(key)\n            self.order.append(key)\n            return self.cache[key]\n        return None",
+    "metadata": {
+      "language": "python",
+      "path": "src/cache.py"
+    }
+  },
+  {
+    "faiss_id": 2,
+    "snippet_id": "main.py",
+    "content": "def main():\n    config = load_config()\n    setup_logger()\n    server = Server(config)\n    server.start()\n\nif __name__ == \"__main__\":\n    main()",
+    "metadata": {
+      "language": "python",
+      "path": "src/main.py"
+    }
+  },
+  {
+    "faiss_id": 3,
+    "snippet_id": "server.go",
+    "content": "func StartServer(port int) {\n    router := mux.NewRouter()\n    router.HandleFunc(\"/api/health\", HealthCheck)\n    log.Printf(\"Server starting on port %d\", port)\n    log.Fatal(http.ListenAndServe(fmt.Sprintf(\":%d\", port), router))\n}",
+    "metadata": {
+      "language": "go",
+      "path": "cmd/server.go"
+    }
+  },
+  {
+    "faiss_id": 4,
+    "snippet_id": "validator.py",
+    "content": "def validate_email(email):\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    return bool(re.match(pattern, email))\n\ndef validate_phone(phone):\n    pattern = r'^\\+?[1-9]\\d{1,14}$'\n    return bool(re.match(pattern, phone))",
+    "metadata": {
+      "language": "python",
+      "path": "src/validators.py"
+    }
+  },
+  {
+    "faiss_id": 5,
+    "snippet_id": "db.py",
+    "content": "class DatabaseConnection:\n    def __init__(self, host, port, dbname):\n        self.conn = psycopg2.connect(host=host, port=port, dbname=dbname)\n    def execute(self, query, params=None):\n        cursor = self.conn.cursor()\n        cursor.execute(query, params)\n        return cursor.fetchall()\n    def close(self):\n        self.conn.close()",
+    "metadata": {
+      "language": "python",
+      "path": "src/db.py"
+    }
+  },
+  {
+    "faiss_id": 6,
+    "snippet_id": "logger.py",
+    "content": "def setup_logger(name, level=logging.INFO):\n    handler = logging.StreamHandler()\n    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')\n    handler.setFormatter(formatter)\n    logger = logging.getLogger(name)\n    logger.setLevel(level)\n    logger.addHandler(handler)\n    return logger",
+    "metadata": {
+      "language": "python",
+      "path": "src/logger.py"
+    }
+  }
+]
